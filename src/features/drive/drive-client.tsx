@@ -116,7 +116,7 @@ function UploadQueue({ folderId, usage }: { folderId: string | null; usage: numb
     <div>
       <div className="upload-box">
         <span className="upload-icon"><UploadCloud size={17} /></span>
-        <div className="upload-copy"><strong>Drop files into your drive</strong><p>Up to 50 MB each · 500 MB total storage</p></div>
+        <div className="upload-copy"><strong>Upload files</strong><p>Up to 50 MB per file · 500 MB total storage</p></div>
         <label className="button soft upload-button">Choose files<input ref={inputRef} type="file" multiple aria-label="Choose files to upload" onChange={(event) => void uploadSelection(event.currentTarget.files)} /></label>
       </div>
       {items.length > 0 && <div className="upload-list" aria-live="polite">{items.map((item) => (
@@ -169,11 +169,11 @@ export function DriveClient(props: Props) {
               {breadcrumbs.map((crumb) => <span className="crumb-sep" key={crumb.id ?? "root"}>/</span>)}
               {breadcrumbs.map((crumb) => <Link href={crumb.id ? `/drive/${crumb.id}` : "/drive"} key={`link-${crumb.id ?? "root"}`}>{crumb.name}</Link>)}
             </nav>
-            <span className="top-note">Private by design</span>
+            <span className="top-note">Private storage</span>
           </div>
 
           <div className="page-heading">
-            <div><h1>{shownHeading}</h1><p>{search ? `Files and folders matching “${search}”` : "Everything you keep, close at hand."}</p></div>
+            <div><h1>{shownHeading}</h1><p>{search ? `Files and folders matching “${search}”` : "Files and folders in your drive."}</p></div>
             <span className="heading-mark"><Folder size={20} /></span>
           </div>
 

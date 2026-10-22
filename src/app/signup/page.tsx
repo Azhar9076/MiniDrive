@@ -9,7 +9,7 @@ export default async function SignupPage({ searchParams }: Props) {
     <main className="auth-shell">
       <div className="auth-card">
         <Link className="brand" href="/drive"><span className="brand-mark">M</span> MiniDrive</Link>
-        <p className="eyebrow">A LITTLE ROOM TO KEEP THINGS</p>
+        <p className="eyebrow">PERSONAL CLOUD STORAGE</p>
         <h1>Create your drive</h1>
         <p className="muted">Start with 500 MB of private storage.</p>
         {error && <p className="notice error" role="alert">{error}</p>}

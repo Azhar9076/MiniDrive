@@ -9,7 +9,7 @@ export default async function LoginPage({ searchParams }: Props) {
     <main className="auth-shell">
       <div className="auth-card">
         <Link className="brand" href="/drive"><span className="brand-mark">M</span> MiniDrive</Link>
-        <p className="eyebrow">YOUR FILES, IN ONE PLACE</p>
+        <p className="eyebrow">MINIDRIVE ACCOUNT</p>
         <h1>Welcome back</h1>
         <p className="muted">Sign in to your personal drive.</p>
         {error && <p className="notice error" role="alert">{error}</p>}
