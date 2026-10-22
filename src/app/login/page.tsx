@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { login } from "@/features/auth/actions";
+import { BrandMark } from "@/components/brand-mark";
 
 type Props = { searchParams: Promise<{ error?: string; sent?: string }> };
 
@@ -8,7 +9,7 @@ export default async function LoginPage({ searchParams }: Props) {
   return (
     <main className="auth-shell">
       <div className="auth-card">
-        <Link className="brand" href="/drive"><span className="brand-mark">M</span> MiniDrive</Link>
+        <Link className="brand" href="/drive"><BrandMark /> MiniDrive</Link>
         <p className="eyebrow">MINIDRIVE ACCOUNT</p>
         <h1>Welcome back</h1>
         <p className="muted">Sign in to your personal drive.</p>

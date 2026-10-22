@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signup } from "@/features/auth/actions";
+import { BrandMark } from "@/components/brand-mark";
 
 type Props = { searchParams: Promise<{ error?: string; sent?: string }> };
 
@@ -8,7 +9,7 @@ export default async function SignupPage({ searchParams }: Props) {
   return (
     <main className="auth-shell">
       <div className="auth-card">
-        <Link className="brand" href="/drive"><span className="brand-mark">M</span> MiniDrive</Link>
+        <Link className="brand" href="/drive"><BrandMark /> MiniDrive</Link>
         <p className="eyebrow">PERSONAL CLOUD STORAGE</p>
         <h1>Create your drive</h1>
         <p className="muted">Start with 500 MB of private storage.</p>

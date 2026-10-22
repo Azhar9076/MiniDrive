@@ -9,6 +9,7 @@ import { logout } from "@/features/auth/actions";
 import { MAX_DRIVE_BYTES, MAX_FILE_BYTES } from "./limits";
 import { createFolderAction, deleteFolderAction, moveFileAction, renameFolderAction } from "@/features/folders/actions";
 import { deleteFileAction, renameFileAction } from "@/features/files/actions";
+import { BrandMark } from "@/components/brand-mark";
 
 type FileRow = Database["public"]["Tables"]["files"]["Row"];
 type FolderRow = Database["public"]["Tables"]["folders"]["Row"];
@@ -142,7 +143,7 @@ export function DriveClient(props: Props) {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <Link className="brand" href="/drive"><span className="brand-mark">M</span> MiniDrive</Link>
+        <Link className="brand" href="/drive"><BrandMark /> MiniDrive</Link>
         <p className="side-label">YOUR SPACE</p>
         <Link className="side-link active" href="/drive"><Folder size={15} /> My drive</Link>
         <div className="storage-box">
@@ -160,7 +161,7 @@ export function DriveClient(props: Props) {
       <main className="main-panel">
         <div className="content-wrap">
           <div className="mobile-top">
-            <Link className="brand" href="/drive"><span className="brand-mark">M</span> MiniDrive</Link>
+            <Link className="brand" href="/drive"><BrandMark /> MiniDrive</Link>
             <form action={logout}><button type="submit">Sign out</button></form>
           </div>
           <div className="topline">
