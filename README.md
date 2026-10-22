@@ -5,7 +5,7 @@ MiniDrive is a private cloud drive for organizing folders and files. It uses Nex
 ## Setup
 
 1. Install the pinned dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL`. The project URL and publishable key are client credentials; the app does not use a service role key.
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL`. The project URL and anon key are public client credentials; the app does not use a service role key.
 3. Apply the SQL files in `supabase/migrations/` in timestamp order for a new Supabase project. They create the profiles, folders, files, private `drive` bucket, policies, indexes, usage function, and folder cycle guard.
 4. In Supabase Auth URL Configuration, set the Site URL to your local app URL and add `http://localhost:3000/auth/callback` to the redirect URL allow list.
 5. Start the app with `npm run dev`.
@@ -30,7 +30,7 @@ Every profile, folder, and file row is scoped to the authenticated user. Folder 
 Set these environment variables in the Vercel project for every deployment environment:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `NEXT_PUBLIC_SITE_URL` (the deployed site origin, such as `https://your-domain.example`)
 
 In Supabase Auth URL Configuration, set the Site URL to the production origin and add `https://your-domain.example/auth/callback` to the redirect URL allow list. Keep the local callback URL in the allow list for development. Do not add a service role key to Vercel for this app.
